@@ -1,0 +1,6 @@
+PASS: minimum row count
+PASS: unique IDs
+PASS: required fields
+PASS: allowed values
+PASS: date coverage
+PASS: resolution consistency
