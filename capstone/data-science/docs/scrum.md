@@ -1,51 +1,40 @@
-# Scrum and Team Collaboration — INET 4031 Applied Data Science
+# Scrum and project collaboration — INET 4031 Applied Data Science
 
-**Status: template / plan, not a record of meetings held.**
-This capstone is a solo student project in this workspace. There is no
-separate team to stand up with. Collaboration is therefore through
-GitHub: branch, pull request, review, and issues — not invented meetings.
-Do not claim a standup, sprint review, or retrospective happened unless
-you record its date and notes here.
+Updated December 11, 2026. This is an individual project activity record and proposed backlog, not evidence of team ceremonies. No meetings, attendance, reviewer approval or active external Scrum board are asserted without records.
 
-## Roles (solo)
-- Product Owner / Developer: Abdulaahi Mahad (mahad064) — owns the backlog, the code, and the PR
-- Scrum Master (rotating, solo): Abdulaahi Mahad — owns the sprint board and the definition of done
-- Reviewer: course instructor, via PR #1 review
+## Roles
+Abdulaahi Mahad: individual developer and backlog owner; self-management of sprint tasks. Course instructor: intended reviewer through PR #1. Formal team roles and participation are not documented here.
 
-## Product backlog (Weeks 11–14)
-| Item | Week | Status in PR #1 |
+## Backlog / status board
+
+| Item | Status | Evidence |
 |---|---|---|
-| Select Data Science track, Harborlight Logistics | 11 | Done |
-| Create week11-kickoff branch, open PR #1 | 11 | Done — PR #1, open, mergeable, 7 files, 180 additions |
-| Control matrix, 18 controls (C01–C18) | 11 | Done in PR, all Pending verification |
-| Risk register, 8 risks, before / target after | 11 | Done in PR, targets not verified |
-| Evidence collection script + validate.py | 11 | Done in PR |
-| Install tools: venv, pandas, matplotlib, pip-audit | 11 | Proposed in WEEK11.md, NOT RUN on VM yet |
-| Working Ubuntu/k3s environment + checkpoint | 11 | NOT RUN — must run on VM |
-| Actual testing evidence (validate, reproducibility, infra) | 11 | Partial — validate PASS and reproducibility PASS in this workspace; kubectl / web / Prometheus / DB NOT RUN / SKIPPED |
-| CI/CD pipeline (.github/workflows/ci.yml) | 11 | Proposed in this package, NOT yet added to PR / run on GitHub |
-| Week 12 analysis: volume, category, resolution | 12 | Planned — analysis numbers in docs/week14-analysis.md are from the synthetic CSV, not a VM run |
-| Week 13 staffing model: handling-time sensitivity | 13 | Planned — conditional model only, see week14-analysis.md |
-| Week 14 final presentation and demonstration | 14 | In progress — slides in this package |
+| Select Harborlight Logistics Applied Data Science track | Done | [PR #1](https://github.com/mahad064/inet4031-labs/pull/1) |
+| Kickoff branch and PR | Done | week11-kickoff; open PR |
+| 18 controls and eight risks | Documented; partial verification | [Controls](control-matrix.md), [risks](risk-register.md) |
+| Install Ubuntu track tools | Done | [Tools](tools.md) |
+| Run synthetic analysis and validate | Done | [Testing](testing-evidence.md), [report](../report.md) |
+| Repeatable evidence collection | Done for core checks | [Script results](ubuntu-evidence/script-results.tsv) |
+| Dependency audit and SBOM | Done for local Python environment | [Audit](ubuntu-evidence/security-audit.txt), [SBOM](../sbom.json) |
+| Basic k3s and Docker service checks | Done; course k3s workloads pending | [Testing](testing-evidence.md) |
+| Save VM checkpoint | Created; recovery untested | [Checkpoint](environment-checkpoint.md) |
+| CI pipeline | Implemented; prior successful run, latest status not asserted | [Workflow](../../../.github/workflows/ci.yml), [prior run](https://github.com/mahad064/inet4031-labs/actions/runs/48462535076) |
+| Restore course k3s application and Prometheus | Pending | Remaining infrastructure gap |
+| Additional security tests, independent review | Pending | SAST, DAST, policy enforcement and secrets review not established |
+| Final demo and submission | Pending | Student to record and submit |
 
-## Sprint 1 — Week 11 kickoff
-- Goal: establish structure, controls, risks, evidence, and a PR — no staffing claim yet
-- Done: track, branch, PR, 18 controls, 8 risks, scripts, WEEK11.md
-- Not done: VM run, checkpoint, tool install on VM, CI run, Scrum records beyond this file
+## Dated activity record (reconstructed from actual project evidence)
+- December 9–10: kickoff PR and local-workspace pipeline/validation work; earlier CI run #4 succeeded on commit 6a2eeb3. See [testing evidence](testing-evidence.md).
+- December 11 morning: corrected Ubuntu clock after TLS certificate validation failed; installed k3s; cloned kickoff branch; installed Python dependencies in a virtual environment; ran synthetic pipeline and six validation checks.
+- December 11 morning: resolved Kubernetes configuration access for evidence queries; ran evidence script and manual Python dependency audit; generated SBOM; verified existing Docker web and PostgreSQL health.
+- December 11 morning: Git HTTPS authentication initially failed; GitHub CLI browser authentication enabled successful push of commit 9c5ba43 (12 evidence/chart/SBOM files). Shut down original VM, created and renamed UTM clone Week11-Kickoff-Checkpoint.
+- December 11: documentation updated to reflect verified tests and outstanding gaps.
 
-## Ceremonies (template)
-- Sprint planning: at the start of each week, pick backlog items, record them here with dates
-- Daily standup (solo, written): what was done, what is next, what is blocked — one line per day, in this file
-- Sprint review: demo the PR / evidence folder, record reviewer feedback
-- Retrospective: what to keep / change next week — one paragraph, dated
+## Sprint review and retrospective preparation
+Review material: pipeline outputs, validation, security evidence and checkpoint documentation. Suggested retrospective points for student confirmation: keep repeatable scripts and selective evidence commits; improve early clock checks, environment recovery procedures and authentication setup; verify remaining infrastructure before claiming completion. These are observations for a future review, not a claim that a formal retrospective occurred.
 
-## Definition of done (Week 11)
-A backlog item is done only when: it is committed on week11-kickoff,
-it is in PR #1, its evidence is in an unedited evidence folder or a
-CI run, and any check not run is marked NOT RUN / Pending — never PASS
-without a run.
+## Definition of done
+Code or documentation committed to kickoff branch and available through PR #1; actual test evidence linked; skipped or failed tests explicitly recorded. A checkpoint is created only when the backup exists; recovery is a separate test.
 
-## Collaboration record
-- GitHub: github.com/mahad064/inet4031-labs, branch week11-kickoff, PR #1
-- PR review: requested from instructor via PR #1; no approval recorded yet
-- Issues: use GitHub Issues for each open risk / pending VM check, link the issue number here when created
+## Next actions
+Student to record actual stand-up/review/retrospective notes if held, confirm role requirements with instructor, use an actual project board if required, and attach reviewer feedback if received. Do not invent earlier ceremonies or team participation.
