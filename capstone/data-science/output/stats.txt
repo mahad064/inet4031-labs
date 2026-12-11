@@ -1,0 +1,10 @@
+Statistical checks — Harborlight Logistics, synthetic data only
+Trend (weekly volume, 18 weeks):
+  slope = 15.51 incidents per week
+  p-value = 0.002051
+  Plain English: weekly volume rose by about 15.5 incidents per week over the 120 days, and this trend is statistically significant (p < 0.05) — but the growth was planted in the generator, so it is not a discovery about real Harborlight operations.
+Network vs Logins resolution times (closed tickets, Mann-Whitney U):
+  Network n=1061, median=7.14 hours
+  Logins and access n=1609, median=1.22 hours
+  U = 1596463, p-value = 0
+  Plain English: Network incidents take much longer to resolve than Logins incidents, and the difference is statistically significant — but the category scales were planted in the generator, so this confirms the planted design, it does not discover a real operational difference.

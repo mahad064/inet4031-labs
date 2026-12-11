@@ -1,0 +1,19 @@
+Tool versions actually used — INET 4031 Applied Data Science
+Recorded 2026-12-10, in this workspace (not the course VM).
+Run the Verify commands from the track README on the VM and update this file.
+
+python3: Python 3.12.3
+pandas: 2.1.4
+matplotlib: 3.6.3
+scipy: 1.11.4
+git: git version 2.43.0
+curl: curl 8.5.0
+jq: jq-1.7
+psql: NOT INSTALLED in this workspace — optional on Local VM; use ./week-10/sql.sh or kubectl exec -i deploy/db -- psql
+duckdb: NOT INSTALLED in this workspace — not required for this pipeline (pandas does the aggregation)
+kubectl: NOT INSTALLED in this workspace — environment checkpoint must be run on the VM
+k3s: NOT INSTALLED in this workspace — environment checkpoint must be run on the VM
+Prometheus: NOT RUN in this workspace — port-forward + pq.sh must be run on the VM
+
+Python packages are pinned in requirements.txt:
+pandas==2.1.4, matplotlib==3.6.3, scipy==1.11.4
