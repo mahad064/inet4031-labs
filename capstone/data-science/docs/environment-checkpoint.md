@@ -1,41 +1,25 @@
 # Environment checkpoint
 
-## Local workspace checkpoint — RUN 2026-12-09 20:57 CST (2026-12-10 02:57 UTC)
-
-This is a checkpoint of the data-science environment in this workspace.
-It is NOT the Ubuntu/k3s VM checkpoint. That VM checkpoint is still NOT RUN
-(see below) and must not be claimed as passed.
+## Current Ubuntu VM checkpoint — December 11, 2026
 
 | Field | Actual value |
 |---|---|
-| Environment | Local Linux workspace, Python 3.12.3, Git 2.43.0 |
-| Date/time | 2026-12-09 20:57 CST / 2026-12-10 02:57 UTC |
-| GitHub | mahad064/inet4031-labs, PR #1 head 32062ea, branch week11-kickoff |
-| Tools verified | Python 3.12.3, pandas 2.1.4, matplotlib 3.6.3, scipy 1.11.4, numpy 1.26.4, Git 2.43.0, curl |
-| Tools NOT installed here | kubectl, k3s, psql, pg_isready, pip-audit |
-| Pipeline | `bash run_pipeline.sh` — exit 0. 10,000 tickets, 8,774 closed, 119 days. Trend slope 15.51/week, p = 0.002. Network median 7.14h vs Logins 1.22h, Mann-Whitney p < 0.001. |
-| Validation | `python3 scripts/validate.py` — 6/6 PASS, exit 0 |
-| Evidence script | `bash scripts/collect-evidence.sh` — Overall: PASS, exit 0. Evidence folder evidence/20261210-025819/ |
-| Hashes | tickets.csv sha256 974983ddd3bf8ff601d83e520b5e9b1cc96837db681f7d8db812e2fca56436e9 |
-| Evidence folder | evidence/20261210-025819/ — excluded by .gitignore, not committed; results above are the record |
-
-## Ubuntu/k3s VM checkpoint — NOT RUN
-
-Status: NOT RUN. Record actual results in Ubuntu; never mark checks passed without evidence.
-
-1. Confirm the existing course application, database, Kubernetes and monitoring configuration.
-2. Run the setup and evidence script in WEEK11.md. Review node readiness, expected pod states, web HTTP response, database SELECT 1, and Prometheus target values.
-3. Record Ubuntu/Python versions, Git commit, namespace, evidence folder, and any failed or skipped tests.
-4. Shut down the VM cleanly. In UTM, create a supported snapshot if available; otherwise make a powered-off VM backup/clone using UTM or Finder. Keep it outside Git. Record the actual checkpoint name and date.
-5. Verify recovery using a separate copy if permitted; do not overwrite the working VM. Re-run checks on the recovered copy.
-
-| Field | Actual value |
-|---|---|
-| VM name | Pending |
-| Date/time | Pending |
-| Git commit | Pending |
-| Evidence folder | Pending |
-| Checkpoint name/location | Pending |
+| Original VM | Linux 2, UTM, ARM64, Ubuntu 26.04.1 LTS, 4 GB configured RAM |
+| Checkpoint | Week11-Kickoff-Checkpoint, powered-off UTM clone, 19.78 GB shown in UTM |
+| Created | December 11, 2026, approximately 10:57–10:58 CST |
+| Repository | week11-kickoff, PR #1; evidence committed as 9c5ba43 |
+| Pipeline | 10,000 synthetic tickets, 8,774 closed, 119-day span; three analysis CSVs and three PNG charts generated |
+| Validation | Six of six checks passed |
+| Kubernetes | k3s v1.37.3+k3s1; node Ready; system pods Running or Completed |
+| Web and database | Existing Week 2 Docker Compose services: HTTP health returned status ok; PostgreSQL SELECT 1 returned 1 |
+| Security | pip check found no broken requirements; pip-audit reported no known vulnerabilities; Python SBOM generated |
+| Evidence | [Ubuntu evidence](ubuntu-evidence/), [SBOM](../sbom.json) |
 | Restore test | Not run |
+ 
+The original VM was shut down using systemctl poweroff -i after a desktop-session inhibitor prevented ordinary shutdown. The separate clone was created and renamed in UTM; both VMs were shown stopped. Keep the clone private and outside Git because it contains local credentials and configuration. Do not overwrite the original. To test recovery, boot the clone separately with the original stopped, activate the Python virtual environment, rerun the pipeline and checks, then record actual results.
 
-Do not commit private keys, credentials, kubeconfig, database dumps, or unreviewed infrastructure logs.
+## Remaining gaps
+
+The original OpenTofu-managed course application and database have not been restored inside k3s, and Prometheus is not deployed or verified. The working Docker services are separate from the new Kubernetes system services. The synthetic CSV analysis runs on the Ubuntu host; it does not use live database or Prometheus data. The clone has not been boot-tested.
+
+Earlier local-workspace tests on December 9–10 used Python 3.12.3 and are historical, not proof of VM execution. See testing-evidence.md. Never commit kubeconfig, private keys, tokens, database dumps or unreviewed logs.
