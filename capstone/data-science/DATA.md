@@ -1,62 +1,28 @@
-# DATA.md — How categories and resolution times were obtained
+# Lab 11 — Synthetic Incident Data Plan
 
-## The problem with the original data
+## Purpose
+Harborlight Logistics' fictional Support Desk has six agents. This project will explore incident volume, incident categories, and resolution time to support a later staffing recommendation. **All tickets are synthetic; no real customer or employee information is used.**
 
-The `incidents` / `tickets` table has only `id`, `title`, `status`,
-`description`, and `created_at`. There is no category column and no
-resolved time. Week 10's 10,000 `Seeded ticket` rows span about a week
-and have no categories, so they cannot meet criterion 1 on their own.
+## Generation method
+`generate_tickets.py` creates 10,000 records across a 120-day window beginning July 1, 2026, with a fixed random seed (4031). It writes `output/tickets.csv` and `output/data_quality.csv`. Each row includes an ID, title, fictional description, category, status, creation time, and — only for closed tickets — resolution timestamp and duration.
 
-## The choice made here
+The five categories are scanners/handhelds, dispatch application, printers/labels, logins/access, and network. Titles correspond to those categories. The generator deliberately models higher weekday and work-hour volume and slight growth, so those trends are **assumptions built into the fake data**, not discoveries about real Harborlight operations. Resolution durations are skewed, with different typical durations across categories. Recent tickets are more likely to remain unresolved.
 
-Extend the generator in our own copy (`generate_tickets.py`, under
-`capstone/data-science/`), so it also writes realistic categories and
-resolved times. Categories are **derived from the title**: each category
-has its own list of titles, so the title hints at the category.
+## Data location and limits
+For the fastest initial setup, the Week 11 dataset is generated and analyzed **from a local CSV**, without altering the existing PostgreSQL database or Kubernetes cluster. This is permitted by the track's Local VM guidance when the approach is documented. It does not replace the required environment checkpoint or later pipeline work.
 
-No real customer or employee data is used. All data is synthetic.
-Elena Brandt (Compliance Officer) requires that any data shared contains
-no real personal data — this dataset meets that, by construction.
+Because the data is invented, it **cannot prove that Harborlight needs more staff**. Any later staffing recommendation must state assumed agent handling time and distinguish ticket resolution time from human working time. The script uses only Python's standard library and writes no secrets.
 
-## What was planted (assumptions, not findings)
-
-- 10,000 rows, fixed seed 4031, 120 days from 2026-07-01, 119-day span
-- Categories: Scanners and handhelds (27%), Dispatch application (24%),
-  Printers and labels (19%), Logins and access (18%), Network (12%)
-  — weights in the generator, not measured shares
-- More tickets on weekdays and in working hours (08, 10, 13, 15),
-  and slight growth over time — so a volume trend will appear by design
-- Resolution times skewed (lognormal): most close in a few hours,
-  a few take days. Typical scale by category: Network 7.0h, Dispatch 5.5h,
-  Scanners 3.0h, Printers 2.0h, Logins 1.2h
-- Older tickets are mostly closed (90%); recent tickets are more likely
-  open / in progress — like a real queue
-
-## What this means for the analysis
-
-- A volume trend, weekday/hour peaks, and category resolution differences
-  are **planted signals the analysis should recover**, not discoveries
-  about real Harborlight operations.
-- Synthetic data **cannot prove Harborlight needs more staff**.
-- Resolution time is how long an incident stays open, not how long an
-  agent works on it. Any staffing number needs a handling-time assumption,
-  stated in `report.md`.
-
-## How to run it
-
-From `capstone/data-science/`:
+## Run
+From the folder containing this file:
 
 ```bash
-bash run_pipeline.sh
+python3 generate_tickets.py
 ```
 
-That runs `generate_tickets.py` (writes `output/tickets.csv` and
-`output/data_quality.csv`) and then `analyze.py` (writes the three
-analysis CSVs, three PNG charts, and `output/stats.txt`).
+## Week 11 evidence
+- `output/tickets.csv`: the source dataset
+- `output/data_quality.csv`: totals, missing-value counts, minimum and maximum creation timestamps, date span
+- `docs/qa-report-final.md`: initial test cases
 
-## Analysis outside the database
-
-Week 11 analysis uses the local CSV only, without altering the existing
-PostgreSQL database or Kubernetes cluster. That is permitted by the
-track's Local VM guidance when documented here. It does not replace the
-required environment checkpoint or later pipeline work.
+**Still to complete using the actual course VM/repository:** environment-checkpoint output (web, database, Kubernetes, Prometheus), tool-version evidence, GitHub branch/pull-request and backlog where required. Do not claim these checks passed until they have been run.
