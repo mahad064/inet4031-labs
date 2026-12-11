@@ -1,77 +1,22 @@
-# Actual Testing Evidence — summary (2026-12-10, this workspace, NOT the VM)
+# Testing evidence — current status December 11, 2026
 
-Tested against a fresh clone of mahad064/inet4031-labs, PR #1 head
-(commit 32062ea, week11-kickoff). Do not present VM-only checks as passed.
+## Ubuntu VM execution
 
-## PR #1 version — scripts/validate.py
-- PASS: minimum row count (10,000)
-- PASS: unique IDs
-- PASS: required fields
-- PASS: allowed values (5 categories, 3 statuses)
-- PASS: date coverage (119 days)
-- PASS: resolution consistency
-- Exit: 0
+The pipeline ran successfully on Ubuntu 26.04.1 ARM64, Python 3.14.4: 10,000 synthetic incidents, 8,774 closed, 119-day span. Weekly trend slope 15.51 incidents/week, p = 0.002051; Network median 7.14h versus Logins 1.22h (p < 0.001; computed value underflowed to zero). These patterns were planted in the synthetic generator, not discoveries about real operations.
 
-## PR #1 version — scripts/collect-evidence.sh
-- python-version: 0, git-commit: 0, generate-first: 0, hashes-first: 0
-- validate: 0, generate-second: 0, hashes-second: 0, reproducibility: 0 (diff of hashes — identical)
-- dependencies: SKIPPED (no .venv), audit: SKIPPED
-- nodes / ready / pods / services / rbac: exit 127 — kubectl NOT INSTALLED here
-- web / prometheus / database: SKIPPED — env vars not set
-- Evidence folder: evidence/20261210T005731Z/, status.tsv
-- Exit: 0 (script records failures, it does not hide them)
+- [Validation](ubuntu-evidence/validation.txt): six PASS results.
+- [Evidence script status](ubuntu-evidence/script-results.tsv): generation, validation, reproducibility and Kubernetes query exit codes 0; dependency, audit, web, database and Prometheus checks skipped in this particular script run. Exit codes alone do not demonstrate every control.
+- [Nodes](ubuntu-evidence/nodes.txt) and [pods](ubuntu-evidence/pods.txt): basic k3s infrastructure verified.
+- [Dependency inventory](ubuntu-evidence/dependencies.txt), [audit](ubuntu-evidence/security-audit.txt), [SBOM](../sbom.json): separate manual audit reported no known vulnerabilities at test time; pip check found no broken requirements.
+- [Web health](ubuntu-evidence/web-health.txt) and [database query](ubuntu-evidence/database.txt): separate manual tests passed in Docker, not k3s.
+- Three generated PNGs and analysis CSVs are under output/.
+- Evidence run: evidence/20261211T160644Z/; selected outputs committed in 9c5ba43.
+- Powered-off UTM clone created December 11, named Week11-Kickoff-Checkpoint; restore not tested.
 
-## Earlier local package version — scripts/collect-evidence.sh
-- Verify-only mode: PASS, data quality PASS
-- --regenerate mode: PASS, determinism PASS (run 1 vs run 2 byte-for-byte identical)
-- Data quality: total 10,000, closed 8,774, open 503, in_progress 723, missing_category 0, closed_missing_resolution 0, date_span_days 119
-- Hashes: tickets.csv sha256 974983ddd3bf8ff601d83e520b5e9b1cc96837db681f7d8db812e2fca56436e9, rows 10,001 incl. header
-- Infra: kubectl / k3s / psql / pg_isready NOT INSTALLED, Prometheus NOT RUN
+## Earlier tests
 
-## Challenge Demo re-run — 2026-12-10, ~/workspace/inet4031-challenge-demo
+December 9–10 local workspace tests used Python 3.12.3; six validation checks passed and generated ticket CSV hashes matched across repeated runs. Earlier infrastructure queries were not executed successfully in that workspace. GitHub Actions Data Science CI run #4 succeeded on commit 6a2eeb3: https://github.com/mahad064/inet4031-labs/actions/runs/48462535076 . This does not establish that subsequent commits passed or that a deployment, SAST or DAST was performed.
 
-Assembled package, re-ran everything in this workspace (NOT the VM):
+## Outstanding verification
 
-- `bash run_pipeline.sh`: exit 0. Created 10,000 tickets, closed 8,774,
-  date span 119 days. Trend slope 15.51/week, p = 0.002. Network median
-  7.14h vs Logins 1.22h, Mann-Whitney U p < 0.001. All 3 CSVs + 3 PNGs
-  + stats.txt regenerated; numbers match `report.md`.
-- `python3 scripts/validate.py`: 6/6 PASS, exit 0.
-- `bash scripts/collect-evidence.sh` (verify-only): PASS, exit 0.
-  Data quality PASS. Evidence folder evidence/20261210-022420/.
-- `bash scripts/collect-evidence.sh --regenerate`: PASS, exit 0.
-  Determinism PASS — run 1 vs run 2 byte-for-byte identical.
-  (Both runs fell in the same second, so they shared that folder.)
-- `bash scripts/collect-evidence-pr1.sh`: exit 0 (script records
-  failures). python-version 0, generate-first 0, hashes-first 0,
-  validate 0, generate-second 0, hashes-second 0, reproducibility 0.
-  git-commit 128 (this package folder is not a git clone — expected).
-  dependencies/audit SKIPPED, nodes/ready/pods/services/rbac 127
-  (kubectl NOT INSTALLED), web/prometheus/database SKIPPED.
-  Evidence folder evidence/20261210T022424Z/, status.tsv.
-- Infra in environment.txt: kubectl NOT INSTALLED, k3s NOT INSTALLED,
-  pg_isready NOT INSTALLED, PROMETHEUS_URL not set — all NOT RUN.
-- Hashes (this run): tickets.csv sha256
-  974983ddd3bf8ff601d83e520b5e9b1cc96837db681f7d8db812e2fca56436e9,
-  rows 10,001 incl. header. Same hash as the earlier run — reproducible.
-- Evidence folders are excluded by `.gitignore` and were removed
-  from this package after the runs; results above are the record.
-
-## Still NOT RUN — must run on the Ubuntu/k3s VM
-- Working Ubuntu/k3s environment verification (nodes, pods, services)
-- Tool installation on VM: python3-venv, pandas, matplotlib, pip-audit
-- Environment checkpoint (UTM snapshot / backup, restore test)
-- Web HTTP check, PostgreSQL SELECT 1, Prometheus up query
-- CI/CD pipeline run on GitHub Actions (.github/workflows/ci.yml — proposed, not yet added to PR)
-- Scrum records beyond the template in docs/scrum.md
-
-## Fix run — 2026-12-09 20:57 CST, this workspace (NOT the VM)
-
-For Challenge Documentation fix, before pushing to PR #1:
-
-- `python3 --version`: 3.12.3. pandas 2.1.4, matplotlib 3.6.3, scipy 1.11.4, numpy 1.26.4, Git 2.43.0. kubectl / k3s / psql / pg_isready / pip-audit NOT INSTALLED here.
-- `bash run_pipeline.sh`: exit 0. 10,000 tickets, 8,774 closed, 119 days. Trend 15.51/week, p = 0.002. Network 7.14h vs Logins 1.22h, p < 0.001. All 3 CSVs + 3 PNGs + stats.txt regenerated.
-- `python3 scripts/validate.py`: 6/6 PASS, exit 0.
-- `bash scripts/collect-evidence.sh`: Overall: PASS, exit 0. Evidence folder evidence/20261210-025819/.
-- tickets.csv sha256 974983ddd3bf8ff601d83e520b5e9b1cc96837db681f7d8db812e2fca56436e9 — same as earlier runs, reproducible.
-- VM checkpoint, kubectl/k3s/psql checks, and CI run on GitHub remain NOT RUN here.
+Restore the OpenTofu-managed course app and database on k3s and Prometheus; run service-level checks and a checkpoint restore test. Review remaining control-specific evidence and residual risk estimates. Scrum activity and presentation still require the student's actual records. Do not mark skipped checks or untested controls as passed.
