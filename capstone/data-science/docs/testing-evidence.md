@@ -11,7 +11,7 @@ The pipeline ran successfully on Ubuntu 26.04.1 ARM64, Python 3.14.4: 10,000 syn
 - [Web health](ubuntu-evidence/web-health.txt) and [database query](ubuntu-evidence/database.txt): separate manual tests passed in Docker, not k3s.
 - Three generated PNGs and analysis CSVs are under output/.
 - Evidence run: evidence/20261211T160644Z/; selected outputs committed in 9c5ba43.
-- Powered-off UTM clone created December 11, named Week11-Kickoff-Checkpoint; restore not tested.
+- Powered-off UTM clone created December 11, named Week11-Kickoff-Checkpoint; checkpoint boot and pipeline execution verified twice later that day; full service recovery outstanding.
 
 ## Earlier tests
 
@@ -19,4 +19,4 @@ December 9–10 local workspace tests used Python 3.12.3; six validation checks 
 
 ## Outstanding verification
 
-Restore the OpenTofu-managed course app and database on k3s and Prometheus; run service-level checks and a checkpoint restore test. Review remaining control-specific evidence and residual risk estimates. Scrum activity and presentation still require the student's actual records. Do not mark skipped checks or untested controls as passed.
+Remaining verification includes the OpenTofu-managed application, database and Prometheus in k3s, post-boot validation and service-level recovery. The clean-VM rebuild and recorded presentation remain unconfirmed. See [checkpoint recovery](checkpoint-restore-test.md).
