@@ -63,8 +63,6 @@ required environment checkpoint or later pipeline work.
 | 6 | Push / PR checklist for your Ubuntu/k3s VM | `WEEK11-CHECKLIST.md` |
 | 7 | Tool list | `docs/tools.md` |
 
-Copy these files into the repo under `capstone/data-science/` on your
-VM, preserving the relative paths below:
 
 ```
 capstone/data-science/
