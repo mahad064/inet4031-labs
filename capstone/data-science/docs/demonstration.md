@@ -44,6 +44,4 @@ Resolution time distribution:
 
 ## Recorded presentation
 
-The 5-minute recorded presentation, including this terminal demo,
-is submitted with the Challenge Demo assignment in Canvas, together
-with the PR link: https://github.com/mahad064/inet4031-labs/pull/1
+The five-minute recorded presentation is a separate Canvas deliverable. The terminal demonstration uses the commands above and the generated charts.
