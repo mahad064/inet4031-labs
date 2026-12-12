@@ -10,18 +10,18 @@ Abdulaahi Mahad: individual developer and backlog owner; self-management of spri
 | Item | Status | Evidence |
 |---|---|---|
 | Select Harborlight Logistics Applied Data Science track | Done | [PR #1](https://github.com/mahad064/inet4031-labs/pull/1) |
-| Kickoff branch and PR | Done | week11-kickoff; open PR |
+| Kickoff branch and PR | Done | week11-kickoff; PR #1 merged, PR #2 follow-up |
 | 18 controls and eight risks | Documented; partial verification | [Controls](control-matrix.md), [risks](risk-register.md) |
 | Install Ubuntu track tools | Done | [Tools](tools.md) |
 | Run synthetic analysis and validate | Done | [Testing](testing-evidence.md), [report](../report.md) |
 | Repeatable evidence collection | Done for core checks | [Script results](ubuntu-evidence/script-results.tsv) |
 | Dependency audit and SBOM | Done for local Python environment | [Audit](ubuntu-evidence/security-audit.txt), [SBOM](../sbom.json) |
 | Basic k3s and Docker service checks | Done; course k3s workloads pending | [Testing](testing-evidence.md) |
-| Save VM checkpoint | Created; recovery untested | [Checkpoint](environment-checkpoint.md) |
+| Save VM checkpoint | Created; boot and pipeline verified | [Checkpoint](environment-checkpoint.md) |
 | CI pipeline | Implemented; prior successful run, latest status not asserted | [Workflow](../../../.github/workflows/ci.yml), [prior run](https://github.com/mahad064/inet4031-labs/actions/runs/48462535076) |
 | Restore course k3s application and Prometheus | Pending | Remaining infrastructure gap |
-| Additional security tests, independent review | Pending | SAST, DAST, policy enforcement and secrets review not established |
-| Final demo and submission | Pending | Student to record and submit |
+| Additional security tests, independent review | Pending | Bandit SAST added; DAST, policy enforcement and comprehensive secrets review outstanding |
+| Final demo and submission | Pending | Recording and submission not confirmed |
 
 ## Dated activity record (reconstructed from actual project evidence)
 - December 9–10: kickoff PR and local-workspace pipeline/validation work; earlier CI run #4 succeeded on commit 6a2eeb3. See [testing evidence](testing-evidence.md).
@@ -31,10 +31,10 @@ Abdulaahi Mahad: individual developer and backlog owner; self-management of spri
 - December 11: documentation updated to reflect verified tests and outstanding gaps.
 
 ## Sprint review and retrospective preparation
-Review material: pipeline outputs, validation, security evidence and checkpoint documentation. Suggested retrospective points for student confirmation: keep repeatable scripts and selective evidence commits; improve early clock checks, environment recovery procedures and authentication setup; verify remaining infrastructure before claiming completion. These are observations for a future review, not a claim that a formal retrospective occurred.
+Review material: pipeline outputs, validation, security evidence and checkpoint documentation. Retrospective observations: keep repeatable scripts and selective evidence commits; improve early clock checks, environment recovery procedures and authentication setup; complete remaining infrastructure verification. These are observations for a future review, not a claim that a formal retrospective occurred.
 
 ## Definition of done
 Code or documentation committed to kickoff branch and available through PR #1; actual test evidence linked; skipped or failed tests explicitly recorded. A checkpoint is created only when the backup exists; recovery is a separate test.
 
 ## Next actions
-Student to record actual stand-up/review/retrospective notes if held, confirm role requirements with instructor, use an actual project board if required, and attach reviewer feedback if received. Do not invent earlier ceremonies or team participation.
+Remaining activities include infrastructure recovery, recorded demonstration and instructor review. Formal team ceremonies and an external project board are not documented.
