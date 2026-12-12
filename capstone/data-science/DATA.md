@@ -25,4 +25,3 @@ python3 generate_tickets.py
 - `output/data_quality.csv`: totals, missing-value counts, minimum and maximum creation timestamps, date span
 - `docs/qa-report-final.md`: initial test cases
 
-**Still to complete using the actual course VM/repository:** environment-checkpoint output (web, database, Kubernetes, Prometheus), tool-version evidence, GitHub branch/pull-request and backlog where required. Do not claim these checks passed until they have been run.
