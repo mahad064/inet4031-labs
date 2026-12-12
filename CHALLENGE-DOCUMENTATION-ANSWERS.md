@@ -172,13 +172,3 @@ Tickets per weekday 102.9, one shift gives 5.625 hours on tickets
 holds at 20-minute handling, but plan for the higher end — 9 to 11 —
 if volume keeps growing and handling is near 30 minutes.
 
-## Lines not to say
-
-- Do not claim synthetic data proves Harborlight needs more staff.
-  The recommendation is a conditional range (7–9), not a proven headcount.
-- Do not equate resolution time with handling time.
-- Do not report the Mann-Whitney p-value as 0. Report p < 0.001.
-- Do not present the growth trend or category resolution scales as
-  discoveries about real operations. Both were planted in the generator.
-- Do not claim the VM checkpoint, Week 13 rebuild, or CI run passed.
-  They have not run yet.
