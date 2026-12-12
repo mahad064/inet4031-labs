@@ -1,2 +1,0 @@
-NAME                                   STATUS   ROLES           AGE   VERSION
-abdulaahi-mahad-qemu-virtual-machine   Ready    control-plane   51m   v1.37.3+k3s1
