@@ -1,54 +1,33 @@
-# Checkpoint restore test — procedure and record
+# Checkpoint recovery test
 
-**Status: NOT RUN as of Dec 11, 2026.** The checkpoint clone exists;
-recovery has not been verified. Do not claim it has until this test
-is run and the table below is filled with actual results.
+## Recorded results — December 11, 2026
+The UTM checkpoint `Week11-Kickoff-Checkpoint` was created from the original Linux 2 VM. Student screenshots at approximately 12:38–12:39 CST show the checkpoint running Ubuntu and completing the analysis pipeline twice.
 
-Checkpoint: `Week11-Kickoff-Checkpoint`, powered-off UTM clone, created
-Dec 11, 2026. Original VM: Linux 2, UTM, ARM64, Ubuntu 26.04.1 LTS.
-See [environment-checkpoint.md](environment-checkpoint.md).
-
-## Exact restore procedure (run on the Mac, in UTM)
-
-1. Keep the original VM stopped. Do not overwrite it.
-2. Boot the clone `Week11-Kickoff-Checkpoint` separately in UTM.
-3. Log in. Check the clock is correct first — a wrong clock broke TLS
-   certificate validation on Dec 11.
-4. Verify the environment:
-   ```bash
-   uname -a
-   python3 --version
-   kubectl get nodes
-   kubectl get pods -A
-   ```
-   Expected: Ubuntu 26.04.1 ARM64, k3s node Ready, system pods
-   Running or Completed.
-5. Verify the project:
-   ```bash
-   cd ~/inet4031-labs/capstone/data-science   # adjust to your clone path
-   git status
-   git log --oneline -3
-   source .venv/bin/activate                  # if the venv is in the clone
-   bash run_pipeline.sh
-   python3 scripts/validate.py
-   bash scripts/collect-evidence.sh
-   ```
-   Expected: pipeline exit 0, 10,000 tickets, validation 6/6 PASS,
-   evidence script PASS with skipped checks recorded honestly.
-6. Shut the clone down cleanly. Do not merge its state back into the
-   original VM.
-7. Fill the record table below with actual dates, versions, and exit
-   codes, then commit this file to `week11-kickoff`.
-
-## Record — fill after the test
-
-| Field | Actual value |
+| Check | Result |
 |---|---|
-| Restore test date/time | Not run |
-| Clone booted successfully? | Not run |
-| Ubuntu / kernel version seen | Not run |
-| k3s node Ready? | Not run |
-| Pipeline exit code | Not run |
-| Validation result | Not run |
-| Evidence script result | Not run |
-| Problems found | Not run |
+| Checkpoint boot | Successful |
+| Python environment activation | Successful |
+| Pipeline execution | Completed twice |
+| Dataset | 10,000 synthetic tickets; 8,774 closed; 119-day span |
+| Outputs | Three analysis CSVs, three PNG charts and statistics |
+| Separate post-boot validation | Not verified |
+| Post-boot Kubernetes readiness and evidence script | Not verified |
+| Full application and Prometheus recovery | Not verified |
+| Clean-VM rebuild | Not performed |
+
+Source: student-provided UTM terminal screenshots, December 11. The screenshots show completion messages; a separate exit-code capture was not recorded.
+
+## Recovery procedure
+The checkpoint is booted independently of the original VM. Local configuration and credentials remain outside version control.
+
+```bash
+source ~/data-science-venv/bin/activate
+cd ~/inet4031-labs/capstone/data-science
+bash run_pipeline.sh
+python3 scripts/validate.py
+kubectl get nodes
+kubectl get pods -A
+bash scripts/collect-evidence.sh
+```
+
+Expected results are 10,000 tickets, six validation passes, a Ready node and documented results for each evidence check. The application and monitoring recovery are separate verification tasks.
