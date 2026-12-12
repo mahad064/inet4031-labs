@@ -1,9 +1,9 @@
 # INET 4031 — Applied Data Science: Harborlight Logistics Support Desk
 
-bdulaahi Mahad (GitHub: mahad064)
-Course:** INET 4031, Fall 2026
+**Author:** Abdulaahi Mahad (GitHub: mahad064)
+**Course:** INET 4031, Fall 2026
 **Track:** Applied Data Science
-**Pull request:** https://github.com/mahad064/inet4031-labs/pull/1 — `week11-kickoff` → `main`, open
+**Pull requests:** [PR #1](https://github.com/mahad064/inet4031-labs/pull/1) and [PR #2](https://github.com/mahad064/inet4031-labs/pull/2)
 
 
 ## Business problem
@@ -45,14 +45,11 @@ Logins 1.22h (Mann-Whitney p < 0.001). Full report:
   every CSV, chart, and statistic. Verified exit 0 locally and on Ubuntu.
 - Validation: `python3 scripts/validate.py` — 6/6 PASS.
 - Evidence script: `bash scripts/collect-evidence.sh` — PASS, with
-  skipped checks recorded honestly, not hidden.
+  skipped checks recorded separately.
 - Ubuntu/k3s: Ubuntu 26.04.1 ARM64 and basic k3s verified Dec 11, 2026.
   Evidence: [capstone/data-science/docs/ubuntu-evidence/](capstone/data-science/docs/ubuntu-evidence/)
 - Checkpoint: powered-off UTM clone `Week11-Kickoff-Checkpoint` created
-  Dec 11, 2026. **Restore test not yet run** — see
-  [environment-checkpoint.md](capstone/data-science/docs/environment-checkpoint.md)
-  for the exact restore procedure. Do not claim recovery is verified
-  until that test is run and recorded.
+  Dec 11, 2026. The checkpoint booted and ran the analysis twice. Full service recovery remains unverified; see [recovery record](capstone/data-science/docs/checkpoint-restore-test.md).
 - Security: pip-audit reported no known vulnerabilities; SBOM committed
   at [capstone/data-science/sbom.json](capstone/data-science/sbom.json).
   CI runs pipeline + validation + pip-audit + Bandit SAST + CycloneDX SBOM
@@ -70,6 +67,16 @@ sprint review material, and retrospective are in
 [final-sprint-retrospective.md](capstone/data-science/docs/final-sprint-retrospective.md).
 No team ceremonies are claimed without records.
 
+## How to run the project
+
+```bash
+python3 -m venv ~/data-science-venv
+source ~/data-science-venv/bin/activate
+cd capstone/data-science
+pip install -r requirements.txt
+bash run_pipeline.sh
+```
+
 ## Demonstration
 
 Terminal demo, in order, from `capstone/data-science/`:
@@ -83,12 +90,11 @@ kubectl get nodes
 kubectl get pods -A
 ```
 
-The recorded 5-minute presentation is submitted with the Challenge
-Demo assignment in Canvas, with this PR link.
+The five-minute recorded demonstration is a separate Canvas deliverable.
 
-## Remaining gaps — stated plainly
+## Remaining verification
 
-- Checkpoint restore test: not yet run.
+- Checkpoint boot and pipeline verified; post-boot validation and infrastructure checks remain outstanding.
 - Original OpenTofu-managed app/database deployment inside k3s and
   Prometheus: not restored. The analysis uses synthetic CSVs, not
   live service data.
