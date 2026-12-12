@@ -18,7 +18,7 @@ Updated December 11, 2026. Scope: fictional Harborlight Logistics support desk, 
 | C13 | Workload resource limits | Inspect course workload requests and limits after restoring deployment | Not verified |
 | C14 | Service availability | [Nodes](ubuntu-evidence/nodes.txt), [pods](ubuntu-evidence/pods.txt), [web](ubuntu-evidence/web-health.txt), [database](ubuntu-evidence/database.txt); web/database tested in Docker, not k3s | Partial |
 | C15 | Monitoring | Prometheus query skipped; restore and verify targets | Not verified |
-| C16 | Recovery | [Checkpoint](environment-checkpoint.md): powered-off UTM clone created; restore not tested | Partial |
+| C16 | Recovery | [Checkpoint](environment-checkpoint.md): UTM clone created, booted and pipeline ran twice; full recovery unverified | Partial |
 | C17 | Change control | [PR #1](https://github.com/mahad064/inet4031-labs/pull/1), branch and commit history; independent review not established | Partial |
 | C18 | Staffing analysis validity | [Report](../report.md) distinguishes elapsed resolution from assumed handling time; real-world model validation outstanding | Implemented; external validation pending |
 
