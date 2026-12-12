@@ -14,12 +14,12 @@
 | Web and database | Existing Week 2 Docker Compose services: HTTP health returned status ok; PostgreSQL SELECT 1 returned 1 |
 | Security | pip check found no broken requirements; pip-audit reported no known vulnerabilities; Python SBOM generated |
 | Evidence | [Ubuntu evidence](ubuntu-evidence/), [SBOM](../sbom.json) |
-| Restore test | Not run |
+| Restore test | Checkpoint boot and analysis pipeline completed twice at approximately 12:38–12:39 CST; full recovery unverified |
  
-The original VM was shut down using systemctl poweroff -i after a desktop-session inhibitor prevented ordinary shutdown. The separate clone was created and renamed in UTM; both VMs were shown stopped. Keep the clone private and outside Git because it contains local credentials and configuration. Do not overwrite the original. To test recovery, boot the clone separately with the original stopped, activate the Python virtual environment, rerun the pipeline and checks, then record actual results.
+The original VM was shut down using systemctl poweroff -i after a desktop-session inhibitor prevented ordinary shutdown. The separate clone was created and renamed in UTM; both VMs were shown stopped. The checkpoint is stored locally outside Git because it contains configuration and credentials. The recovery record documents the subsequent successful boot and analysis runs.
 
 ## Remaining gaps
 
-The original OpenTofu-managed course application and database have not been restored inside k3s, and Prometheus is not deployed or verified. The working Docker services are separate from the new Kubernetes system services. The synthetic CSV analysis runs on the Ubuntu host; it does not use live database or Prometheus data. The clone has not been boot-tested.
+The original OpenTofu-managed course application and database have not been restored inside k3s, and Prometheus is not deployed or verified. The working Docker services are separate from the new Kubernetes system services. The synthetic CSV analysis runs on the Ubuntu host; it does not use live database or Prometheus data. Post-boot Kubernetes, validation and full service recovery remain unverified.
 
-Earlier local-workspace tests on December 9–10 used Python 3.12.3 and are historical, not proof of VM execution. See testing-evidence.md. Never commit kubeconfig, private keys, tokens, database dumps or unreviewed logs.
+Earlier local-workspace tests on December 9–10 used Python 3.12.3 and are historical, not proof of VM execution. See testing-evidence.md. Credential files and unreviewed logs are excluded from published evidence.
