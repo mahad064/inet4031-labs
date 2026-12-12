@@ -1,10 +1,10 @@
 # INET 4031 — Applied Data Science: Harborlight Logistics Support Desk
 
-**Author:** Abdulaahi Mahad (GitHub: mahad064)
-**Course:** INET 4031, Fall 2026
+bdulaahi Mahad (GitHub: mahad064)
+Course:** INET 4031, Fall 2026
 **Track:** Applied Data Science
 **Pull request:** https://github.com/mahad064/inet4031-labs/pull/1 — `week11-kickoff` → `main`, open
-**Assignments:** Challenge Demo (150 pts) and Challenge Documentation (220 pts), due Sun Dec 13, 2026, 11:59pm
+
 
 ## Business problem
 
