@@ -90,7 +90,7 @@ kubectl get nodes
 kubectl get pods -A
 ```
 
-The five-minute recorded demonstration is a separate Canvas deliverable.
+
 
 ## Remaining verification
 
