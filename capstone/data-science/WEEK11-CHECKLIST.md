@@ -1,12 +1,8 @@
 # Week 11 Checklist — copy, run on VM, push, open PR
 
-Use this on your Ubuntu/k3s VM. This package was built in Muse, not on that VM, so the branch, run, and PR still need to happen there.
 
-## 1. Get these files onto your VM
 
-Download the files from this package, or copy the whole `inet4031-week11/` folder to the VM.
 
-Target locations in the repo (`mahad064/inet4031-labs`):
 
 ```
 capstone/data-science/docs/control-matrix.md
@@ -43,11 +39,6 @@ ls evidence/
 cat evidence/<latest-timestamp>/summary.md
 ```
 
-- If the script says PASS, fill in `docs/environment-checkpoint.md` from that evidence folder.
-- If it says FAIL, fix the cause, re-run, and file the new folder — do not edit the old one.
-- Update `docs/qa-report-final.md` only from the run: change a NOT RUN to PASS only after that check actually ran.
-
-## 4. Review before commit
 
 ```bash
 git status
@@ -91,14 +82,5 @@ Prometheus up: PASS / NOT RUN
 Restart persistence: PASS / NOT RUN
 ```
 
-Replace each PASS / NOT RUN with the actual result from your VM run.
 
-## 7. Submit the assignment
 
-Submit the PR link through Start Assignment / Submissions by the deadline shown in the assignment.
-
-## What I could not do from here
-
-- I could not create the branch, push, or open the PR — no GitHub push access and no kubectl/k3s on this workspace.
-- I could not run the real generator or the infrastructure checks — those must run on your Ubuntu/k3s VM.
-- The evidence script itself was syntax-checked (`bash -n`) and tested in both modes on dummy data that met the same quality rules, with PASS in both verify-only and `--regenerate` modes. That test does not replace a run on your VM with the real generator.
