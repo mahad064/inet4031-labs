@@ -13,10 +13,10 @@ see [../../../.github/workflows/ci.yml](../../../.github/workflows/ci.yml).
 | Dependency audit | `pip-audit -r requirements.txt` | PASS, exit 0. No known vulnerabilities found. |
 | SBOM | `cyclonedx-py requirements --output-format JSON --output-file output/sbom.json requirements.txt` in CI; committed SBOM at [../sbom.json](../sbom.json) | Generated. pandas 2.1.4, matplotlib 3.6.3, scipy 1.11.4. |
 | Dataset validation | `python3 scripts/validate.py` | 6/6 PASS, exit 0. |
-| Secrets in repo | Manual check: no credentials, kubeconfig, private keys, or `.env` committed; `.gitignore` excludes `.env`, `*.pem`, `*.key`, `.venv/`, `evidence/` | No secrets found in committed files. |
+| Secrets in repo | Manual check: no credentials, kubeconfig, private keys, or `.env` committed; `.gitignore` excludes `.env`, `*.pem`, `*.key`, `.venv/`, `evidence/` | Manual review reported no secrets; comprehensive history scan not verified. |
 | Web / database (Ubuntu, Dec 11) | Docker web health, PostgreSQL `SELECT 1` | Passed separately in Docker, not k3s. See [ubuntu-evidence/](ubuntu-evidence/). |
 
-## Low Bandit findings — explained, not hidden
+## Low-severity Bandit findings
 
 - B311 `random.Random(RANDOM_SEED)` in generate_tickets.py — intentional.
   The dataset is synthetic and must be reproducible from seed 4031.
@@ -28,13 +28,12 @@ see [../../../.github/workflows/ci.yml](../../../.github/workflows/ci.yml).
 CI uses `bandit -r -ll` so medium/high findings fail the build,
 while these documented low findings do not block a synthetic-data pipeline.
 
-## Not done — stated plainly
+## Remaining security verification
 
 - DAST: not run. There is no deployed web application from this
   data-science pipeline to scan; the Docker web service tested Dec 11
   is a separate course service.
 - Policy-as-code enforcement: controls are documented in
-  [control-matrix.md](control-matrix.md), all Pending verification
-  for control-specific tests. Documentation is not enforcement.
+  [control-matrix.md](control-matrix.md), with mixed verification statuses. Automated policy enforcement remains outstanding.
 - Residual risk verification: target scores in
   [risk-register.md](risk-register.md) are not yet verified results.
